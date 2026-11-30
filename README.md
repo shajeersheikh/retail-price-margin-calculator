@@ -1,9 +1,23 @@
-# SAP Pricing Simulator
+# Retail Price & Margin Calculator
 
-Find the first valid pricing record in a configurable table sequence.
+A lightweight browser-based retail pricing tool. Calculate a recommended list price from unit purchase cost and target gross margin, then model customer discounts, realised margin and total gross profit for a planned quantity.
 
-Download or clone this repository, open `index.html` in your browser, select a tool and choose **Run analysis**. Change the sample inputs to try another scenario.
+## Run locally
 
-On 2026-11-29 the sample selects table 150 at PKR 1,240. Change the date to 2026-12-01 to select table 191 at PKR 1,180.
+Clone or download the repository and open `index.html` in a modern browser. No build step, server, account or external dependency is required.
 
-Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified rules and synthetic data. Apache License 2.0.
+## Inputs
+
+- Product name
+- Unit purchase cost in PKR
+- Target gross margin percentage
+- Customer discount percentage
+- Planned units
+
+The calculator uses gross margin = (selling price - unit cost) / selling price. It calculates list price as unit cost / (1 - target margin), then applies the discount and reports the resulting realised margin and gross profit.
+
+## Scope
+
+This is an offline planning calculator, not an accounting system or live point-of-sale integration. It uses browser-side calculations and does not save customer or business data. Validate prices, taxes, fees and local business requirements before using results operationally.
+
+Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified calculations and sample data. Apache License 2.0.
