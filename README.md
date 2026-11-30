@@ -1,23 +1,71 @@
+<div align="center">
+
 # Retail Price & Margin Calculator
 
-A lightweight browser-based retail pricing tool. Calculate a recommended list price from unit purchase cost and target gross margin, then model customer discounts, realised margin and total gross profit for a planned quantity.
+**Model selling price, customer discounts, realised gross margin, and gross profit.**
+
+![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
+![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
+![Currency](https://img.shields.io/badge/Currency-PKR-0f766e?style=for-the-badge)
+
+</div>
+
+---
+
+## Overview
+
+A lightweight, offline browser calculator for exploring retail price and margin scenarios. Enter a unit purchase cost and target gross margin, then model the impact of a customer discount and planned sales quantity.
 
 ## Run locally
 
-Clone or download the repository and open `index.html` in a modern browser. No build step, server, account or external dependency is required.
+```bash
+git clone https://github.com/shajeersheikh/retail-price-margin-calculator.git
+cd retail-price-margin-calculator
+```
+
+Open `index.html` in a modern browser. No build step, installation, account, or external service is required.
 
 ## Inputs
 
 - Product name
-- Unit purchase cost in PKR
-- Target gross margin percentage
-- Customer discount percentage
-- Planned units
+- Unit purchase cost (PKR)
+- Target gross margin (%)
+- Customer discount (%)
+- Planned quantity
 
-The calculator uses gross margin = (selling price - unit cost) / selling price. It calculates list price as unit cost / (1 - target margin), then applies the discount and reports the resulting realised margin and gross profit.
+## Calculation logic
 
-## Scope
+Gross margin is calculated as:
 
-This is an offline planning calculator, not an accounting system or live point-of-sale integration. It uses browser-side calculations and does not save customer or business data. Validate prices, taxes, fees and local business requirements before using results operationally.
+```text
+Gross margin = (Selling price - Unit cost) / Selling price
+```
 
-Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified calculations and sample data. Apache License 2.0.
+The target list price is:
+
+```text
+List price = Unit cost / (1 - Target gross margin)
+```
+
+The calculator then applies the customer discount and reports the resulting realised margin and gross profit for the planned quantity.
+
+A target gross margin must be below 100%. Check the calculator's input validation and rounding behaviour when testing boundary values.
+
+## Scope and limitations
+
+- Calculations run in the browser; customer and business data are not saved.
+- This is a planning calculator, not an accounting system or live point-of-sale integration.
+- Taxes, payment fees, returns, operating expenses, and other cost components are outside the stated calculation.
+- Validate prices, taxes, fees, and local business requirements before using results operationally.
+
+## Related work
+
+Part of the [Operations Lab](https://github.com/shajeersheikh/operations-lab) project family.
+
+## Feedback
+
+Open an issue with synthetic inputs, the expected calculation, and the observed result.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
