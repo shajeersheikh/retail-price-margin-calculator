@@ -19,10 +19,10 @@ const projects = [{
   run({product,cost,margin,discount,units}){
     if(!product.trim()) throw Error("Enter a product name.");
     if(!Number.isFinite(cost)||cost<=0) throw Error("Unit cost must be greater than zero.");
-    if(!Number.isFinite(margin)||margin<0||margin>=100) throw Error("Target margin must be from 0% to below 100%.");
-    if(!Number.isFinite(discount)||discount<0||discount>=100) throw Error("Discount must be from 0% to below 100%.");
+    if(!Number.isFinite(margin)||margin<0||margin>95) throw Error("Target margin must be from 0% to 95%.");
+    if(!Number.isFinite(discount)||discount<0||discount>90) throw Error("Discount must be from 0% to 90%.");
     if(!Number.isInteger(units)||units<1) throw Error("Units must be a whole number greater than zero.");
-    const list=cost/(1-margin/100);
+    const list=cost/((1-margin/100)*(1-discount/100));
     const discountValue=list*discount/100;
     const selling=list-discountValue;
     const profit=selling-cost;
