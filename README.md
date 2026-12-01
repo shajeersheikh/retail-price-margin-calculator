@@ -2,7 +2,7 @@
 
 # Retail Price & Margin Calculator
 
-**Model selling price, customer discounts, realised gross margin, and gross profit.**
+**A retail pricing and profitability toolkit for selling prices, discount impact, gross margins, and break-even volume.**
 
 ![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
 ![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
