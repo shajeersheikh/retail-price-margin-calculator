@@ -41,6 +41,40 @@ const projects = [{
     ];
     return {headers:["Retail pricing result","Value"],rows};
   }
-}];
+},
+{
+  id:"break-even",
+  group:"Retail planning",
+  title:"Break-Even Volume Planner",
+  description:"Estimate the sales volume and revenue needed to cover fixed costs and reach a target operating profit.",
+  fields:[
+    {key:"product",label:"Product or scenario",value:"Retail product"},
+    quantity("price","Selling price per unit (PKR)",500,{min:0.01,step:"0.01"}),
+    quantity("variable","Variable cost per unit (PKR)",320,{min:0,step:"0.01"}),
+    quantity("fixed","Fixed costs for the period (PKR)",45000,{min:0,step:"0.01"}),
+    quantity("target","Target operating profit (PKR)",15000,{min:0,step:"0.01"})
+  ],
+  run({product,price,variable,fixed,target}){
+    if(!product.trim()) throw Error("Enter a product or scenario name.");
+    if(!Number.isFinite(price)||price<=0) throw Error("Selling price must be greater than zero.");
+    if(!Number.isFinite(variable)||variable<0) throw Error("Variable cost must be non-negative.");
+    if(!Number.isFinite(fixed)||fixed<0||!Number.isFinite(target)||target<0) throw Error("Fixed costs and target profit must be non-negative.");
+    const contribution=price-variable;
+    if(contribution<=0) throw Error("Selling price must exceed variable cost to produce a positive contribution.");
+    const breakEvenUnits=Math.ceil(fixed/contribution);
+    const targetUnits=Math.ceil((fixed+target)/contribution);
+    return {headers:["Break-even metric","Result"],rows:[
+      ["Scenario",product],
+      ["Contribution per unit",money(contribution)],
+      ["Contribution margin",percent(contribution/price*100)],
+      ["Break-even units",String(breakEvenUnits)],
+      ["Break-even sales revenue",money(breakEvenUnits*price)],
+      ["Units for target profit",String(targetUnits)],
+      ["Sales revenue for target profit",money(targetUnits*price)],
+      ["Assumption","Constant price, variable cost and fixed costs; one product; no tax or capacity constraints."]
+    ]};
+  }
+}
+];
 
 if (typeof module !== "undefined") module.exports = projects;
