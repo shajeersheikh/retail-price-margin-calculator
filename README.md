@@ -25,6 +25,10 @@ cd retail-price-margin-calculator
 
 Open `index.html` in a modern browser. No build step, installation, account, or external service is required.
 
+## Additional tool: break-even volume planner
+
+The break-even planner estimates how many units must be sold to cover fixed costs and how many are needed to reach a target operating profit. It uses contribution per unit (selling price minus variable cost) and assumes constant prices and costs for the period.
+
 ## Inputs
 
 - Product name
@@ -32,6 +36,8 @@ Open `index.html` in a modern browser. No build step, installation, account, or 
 - Target gross margin (%)
 - Customer discount (%)
 - Planned quantity
+
+The break-even planner additionally accepts selling price, variable cost, fixed costs, and target operating profit.
 
 ## Calculation logic
 
