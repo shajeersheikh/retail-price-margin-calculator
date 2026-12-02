@@ -101,7 +101,7 @@ const projects = [{
   ],
   run({product,unitCost,sellingPrice,baselineFuel,currentFuel,distance,efficiency,deliveries,units,observationDate,source}){
     if(!product.trim()) throw Error("Enter a product or delivery scenario.");
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(observationDate||"") || Number.isNaN(Date.parse(observationDate+"T00:00:00Z")) || new Date(observationDate+"T00:00:00Z").toISOString().slice(0,10)!==observationDate) throw Error("Enter a valid fuel-price observation date in YYYY-MM-DD format.");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(observationDate||"") || Number.isNaN(Date.parse(observationDate+"T00:00:00Z")) || new Date(observationDate+"T00:00:00Z").toISOString().slice(0,10)!==observationDate) throw Error("Enter a valid fuel-price observation date in YYYY-MM-DD format.");
     if(!source.trim()) throw Error("Enter the fuel-price source or URL.");
     const amounts=[unitCost,sellingPrice,baselineFuel,currentFuel,distance,efficiency,deliveries,units];
     if(amounts.some(value=>!Number.isFinite(value)||value<0||value>MAX_MONEY)) throw Error("Enter finite, non-negative values within the supported range.");
