@@ -59,6 +59,12 @@ With the defaults (cost Rs 280, 25% margin, 5% discount) the list price is Rs 39
 
 Target margin must be from 0% to 95% and discount from 0% to 90%. Break-even units are rounded up to whole units, ignoring floating-point noise. Inputs above 1,000,000,000,000 are rejected instead of producing infinite results.
 
+## Fuel-cost sensitivity planner
+
+The fuel-cost planner estimates how a manually observed change in petrol/diesel price affects delivery spend and gross margin for a retail product. Enter a baseline and current PKR-per-litre price, round-trip distance, vehicle efficiency, monthly deliveries, and units delivered. Add the source and observation date for the fuel prices.
+
+It calculates monthly fuel spend, delivery cost per unit, adjusted variable cost, and the gross-margin change in percentage points. This is a scenario calculator, not a live price feed: verify the fuel prices independently and keep the source note with the result. It assumes constant route distance, vehicle efficiency, delivery count, and monthly unit volume.
+
 ## Scope and limitations
 
 - Calculations run in the browser; customer and business data are not saved.
