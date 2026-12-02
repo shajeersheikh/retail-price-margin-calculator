@@ -27,7 +27,7 @@ test("absurdly large inputs are rejected instead of printing infinity",()=>{
 
 test("fuel-cost sensitivity allocates a fuel-price increase to unit margin",()=>{
   const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
-  const r=run({product:"Oil",unitCost:300,sellingPrice:450,baselineFuel:250,currentFuel:300,distance:40,efficiency:10,deliveries:20,units:400,source:"Pump-price notice, 2026-12-02"});
+  const r=run({product:"Oil",unitCost:300,sellingPrice:450,baselineFuel:250,currentFuel:300,distance:40,efficiency:10,deliveries:20,units:400,observationDate:"2026-12-02",source:"Pump-price notice"});
   const value=label=>r.rows.find(row=>row[0]===label)[1];
   assert.match(value("Monthly fuel spend at baseline"),/20,000/);
   assert.match(value("Monthly fuel spend at current price"),/24,000/);
@@ -40,7 +40,7 @@ test("fuel-cost sensitivity allocates a fuel-price increase to unit margin",()=>
 
 test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
   const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
-  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:300,distance:20,efficiency:10,deliveries:10,units:100,source:"Dated source note"};
+  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:300,distance:20,efficiency:10,deliveries:10,units:100,observationDate:"2026-12-02",source:"Dated source note"};
   const unchanged=run(base).rows;
   const margin=label=>unchanged.find(row=>row[0]===label)[1];
   assert.equal(margin("Gross-margin change"),"0% percentage points");
@@ -50,8 +50,8 @@ test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
 
 test("fuel-cost sensitivity rejects invalid distance, efficiency, quantities and missing provenance",()=>{
   const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
-  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:320,distance:20,efficiency:10,deliveries:10,units:100,source:"Dated source note"};
-  for(const patch of [{distance:0},{efficiency:0},{deliveries:1.5},{units:0},{currentFuel:-1},{source:" "},{unitCost:1e15}]){
+  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:320,distance:20,efficiency:10,deliveries:10,units:100,observationDate:"2026-12-02",source:"Dated source note"};
+  for(const patch of [{distance:0},{efficiency:0},{deliveries:1.5},{units:0},{currentFuel:-1},{source:" "},{observationDate:"2026-02-30"},{unitCost:1e15}]){
     assert.throws(()=>run({...base,...patch}));
   }
 });

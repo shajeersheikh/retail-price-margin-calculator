@@ -61,7 +61,7 @@ Target margin must be from 0% to 95% and discount from 0% to 90%. Break-even uni
 
 ## Fuel-cost sensitivity planner
 
-The fuel-cost planner estimates how a manually observed change in petrol/diesel price affects delivery spend and gross margin for a retail product. Enter a baseline and current PKR-per-litre price, round-trip distance, vehicle efficiency, monthly deliveries, and units delivered. Add the source and observation date for the fuel prices.
+The fuel-cost planner estimates how a manually observed change in petrol/diesel price affects delivery spend and gross margin for a retail product. Enter a baseline and current PKR-per-litre price, the fuel-price observation date and source, round-trip distance, vehicle efficiency, monthly deliveries, and units delivered.
 
 It calculates monthly fuel spend, delivery cost per unit, adjusted variable cost, and the gross-margin change in percentage points. This is a scenario calculator, not a live price feed: verify the fuel prices independently and keep the source note with the result. It assumes constant route distance, vehicle efficiency, delivery count, and monthly unit volume.
 

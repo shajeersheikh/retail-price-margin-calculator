@@ -96,11 +96,13 @@ const projects = [{
     quantity("efficiency","Vehicle efficiency (km/litre)",10,{min:0.01,step:"0.1"}),
     quantity("deliveries","Deliveries per month",20,{min:1,step:"1"}),
     quantity("units","Units delivered per month",400,{min:1,step:"1"}),
-    {key:"source",label:"Fuel-price source and observation date",value:"Example only — replace with a dated source",type:"text"}
+    {key:"observationDate",label:"Fuel-price observation date",value:"2026-12-02",type:"date"},
+    {key:"source",label:"Fuel-price source or URL",value:"Example only — replace with a dated source",type:"text"}
   ],
-  run({product,unitCost,sellingPrice,baselineFuel,currentFuel,distance,efficiency,deliveries,units,source}){
+  run({product,unitCost,sellingPrice,baselineFuel,currentFuel,distance,efficiency,deliveries,units,observationDate,source}){
     if(!product.trim()) throw Error("Enter a product or delivery scenario.");
-    if(!source.trim()) throw Error("Enter the fuel-price source and observation date.");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(observationDate||"") || Number.isNaN(Date.parse(observationDate+"T00:00:00Z")) || new Date(observationDate+"T00:00:00Z").toISOString().slice(0,10)!==observationDate) throw Error("Enter a valid fuel-price observation date in YYYY-MM-DD format.");
+    if(!source.trim()) throw Error("Enter the fuel-price source or URL.");
     const amounts=[unitCost,sellingPrice,baselineFuel,currentFuel,distance,efficiency,deliveries,units];
     if(amounts.some(value=>!Number.isFinite(value)||value<0||value>MAX_MONEY)) throw Error("Enter finite, non-negative values within the supported range.");
     if(sellingPrice<=0) throw Error("Selling price must be greater than zero.");
@@ -123,7 +125,8 @@ const projects = [{
     const change=currentMargin-baselineMargin;
     return {headers:["Fuel-cost sensitivity metric","Result"],rows:[
       ["Scenario",product],
-      ["Fuel-price source / observation",source],
+      ["Fuel-price observation date",observationDate],
+      ["Fuel-price source",source],
       ["Fuel used per delivery",litresPerDelivery.toLocaleString("en",{maximumFractionDigits:3})+" litres"],
       ["Monthly fuel spend at baseline",money(baselineSpend)],
       ["Monthly fuel spend at current price",money(currentSpend)],
