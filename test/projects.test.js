@@ -23,3 +23,35 @@ test("absurdly large inputs are rejected instead of printing infinity",()=>{
   assert.throws(()=>run("retail-pricing",{product:"x",cost:1e308,margin:95,discount:90,units:1}),/too large/);
   assert.throws(()=>run("break-even",{product:"x",price:1e15,variable:0,fixed:1e30,target:0}),/too large/);
 });
+
+
+test("fuel-cost sensitivity allocates a fuel-price increase to unit margin",()=>{
+  const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
+  const r=run({product:"Oil",unitCost:300,sellingPrice:450,baselineFuel:250,currentFuel:300,distance:40,efficiency:10,deliveries:20,units:400,source:"Pump-price notice, 2026-12-02"});
+  const value=label=>r.rows.find(row=>row[0]===label)[1];
+  assert.match(value("Monthly fuel spend at baseline"),/20,000/);
+  assert.match(value("Monthly fuel spend at current price"),/24,000/);
+  assert.match(value("Change in monthly fuel spend"),/4,000/);
+  assert.match(value("Baseline fuel cost per unit"),/50/);
+  assert.match(value("Current fuel cost per unit"),/60/);
+  assert.equal(value("Gross margin at current fuel price"),"20%");
+  assert.match(value("Gross-margin change"),/-2.22% percentage points/);
+});
+
+test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
+  const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
+  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:300,distance:20,efficiency:10,deliveries:10,units:100,source:"Dated source note"};
+  const unchanged=run(base).rows;
+  const margin=label=>unchanged.find(row=>row[0]===label)[1];
+  assert.equal(margin("Gross-margin change"),"0% percentage points");
+  const lower=run({...base,currentFuel:250}).rows;
+  assert.match(lower.find(row=>row[0]==="Gross-margin change")[1],/positive|\+/i);
+});
+
+test("fuel-cost sensitivity rejects invalid distance, efficiency, quantities and missing provenance",()=>{
+  const run=args=>require("../projects.js").find(item=>item.id==="fuel-cost-sensitivity").run(args);
+  const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:320,distance:20,efficiency:10,deliveries:10,units:100,source:"Dated source note"};
+  for(const patch of [{distance:0},{efficiency:0},{deliveries:1.5},{units:0},{currentFuel:-1},{source:" "},{unitCost:1e15}]){
+    assert.throws(()=>run({...base,...patch}));
+  }
+});
