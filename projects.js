@@ -1,5 +1,9 @@
 "use strict";
 
+// Round away float noise (1.2 - 0.1 = 1.0999999999999999) before taking the ceiling.
+const ceil = value => Math.ceil(Number(value.toFixed(6)));
+const MAX_MONEY = 1e12;
+
 const quantity = (key, label, value, extra = {}) => ({key, label, value, type: "number", min: 0, step: "any", ...extra});
 const money = value => value.toLocaleString("en-PK", {style:"currency", currency:"PKR", maximumFractionDigits:2});
 const percent = value => value.toLocaleString("en-PK", {maximumFractionDigits:2}) + "%";
@@ -19,9 +23,10 @@ const projects = [{
   run({product,cost,margin,discount,units}){
     if(!product.trim()) throw Error("Enter a product name.");
     if(!Number.isFinite(cost)||cost<=0) throw Error("Unit cost must be greater than zero.");
+    if(cost>MAX_MONEY) throw Error("Unit cost is too large to calculate.");
     if(!Number.isFinite(margin)||margin<0||margin>95) throw Error("Target margin must be from 0% to 95%.");
     if(!Number.isFinite(discount)||discount<0||discount>90) throw Error("Discount must be from 0% to 90%.");
-    if(!Number.isInteger(units)||units<1) throw Error("Units must be a whole number greater than zero.");
+    if(!Number.isInteger(units)||units<1||units>MAX_MONEY) throw Error("Units must be a whole number greater than zero.");
     const list=cost/((1-margin/100)*(1-discount/100));
     const discountValue=list*discount/100;
     const selling=list-discountValue;
@@ -57,12 +62,13 @@ const projects = [{
   run({product,price,variable,fixed,target}){
     if(!product.trim()) throw Error("Enter a product or scenario name.");
     if(!Number.isFinite(price)||price<=0) throw Error("Selling price must be greater than zero.");
+    if([price,variable,fixed,target].some(value=>value>MAX_MONEY)) throw Error("Values are too large to calculate.");
     if(!Number.isFinite(variable)||variable<0) throw Error("Variable cost must be non-negative.");
     if(!Number.isFinite(fixed)||fixed<0||!Number.isFinite(target)||target<0) throw Error("Fixed costs and target profit must be non-negative.");
     const contribution=price-variable;
     if(contribution<=0) throw Error("Selling price must exceed variable cost to produce a positive contribution.");
-    const breakEvenUnits=Math.ceil(fixed/contribution);
-    const targetUnits=Math.ceil((fixed+target)/contribution);
+    const breakEvenUnits=ceil(fixed/contribution);
+    const targetUnits=ceil((fixed+target)/contribution);
     return {headers:["Break-even metric","Result"],rows:[
       ["Scenario",product],
       ["Contribution per unit",money(contribution)],
