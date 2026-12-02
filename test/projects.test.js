@@ -45,7 +45,7 @@ test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
   const margin=label=>unchanged.find(row=>row[0]===label)[1];
   assert.equal(margin("Gross-margin change"),"0% percentage points");
   const lower=run({...base,currentFuel:250}).rows;
-  assert.match(lower.find(row=>row[0]==="Gross-margin change")[1],/positive|\+/i);
+  assert.equal(lower.find(row=>row[0]==="Gross-margin change")[1],"5% percentage points");
 });
 
 test("fuel-cost sensitivity rejects invalid distance, efficiency, quantities and missing provenance",()=>{
