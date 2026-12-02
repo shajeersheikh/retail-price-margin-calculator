@@ -47,15 +47,17 @@ Gross margin is calculated as:
 Gross margin = (Selling price - Unit cost) / Selling price
 ```
 
-The target list price is:
+The list price is grossed up so that the **final price after the customer discount** still earns the target margin:
 
 ```text
-List price = Unit cost / (1 - Target gross margin)
+List price      = Unit cost / ((1 - Target gross margin) x (1 - Discount))
+Final price     = List price x (1 - Discount)
+Realised margin = (Final price - Unit cost) / Final price
 ```
 
-The calculator then applies the customer discount and reports the resulting realised margin and gross profit for the planned quantity.
+With the defaults (cost Rs 280, 25% margin, 5% discount) the list price is Rs 392.98 and the final price Rs 373.33, so the realised margin equals the 25% target. The calculator then reports gross profit per unit and for the planned quantity.
 
-A target gross margin must be below 100%. Check the calculator's input validation and rounding behaviour when testing boundary values.
+Target margin must be from 0% to 95% and discount from 0% to 90%. Break-even units are rounded up to whole units, ignoring floating-point noise. Inputs above 1,000,000,000,000 are rejected instead of producing infinite results.
 
 ## Scope and limitations
 
