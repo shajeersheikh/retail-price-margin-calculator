@@ -35,7 +35,7 @@ test("fuel-cost sensitivity allocates a fuel-price increase to unit margin",()=>
   assert.match(value("Baseline fuel cost per unit"),/50/);
   assert.match(value("Current fuel cost per unit"),/60/);
   assert.equal(value("Gross margin at current fuel price"),"20%");
-  assert.match(value("Gross-margin change"),/-2.22% percentage points/);
+  assert.match(value("Gross-margin change"),/^-2.22 percentage points$/);
 });
 
 test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
@@ -43,9 +43,9 @@ test("fuel-cost sensitivity handles unchanged and falling fuel prices",()=>{
   const base={product:"Delivery",unitCost:100,sellingPrice:200,baselineFuel:300,currentFuel:300,distance:20,efficiency:10,deliveries:10,units:100,observationDate:"2026-12-02",source:"Dated source note"};
   const unchanged=run(base).rows;
   const margin=label=>unchanged.find(row=>row[0]===label)[1];
-  assert.equal(margin("Gross-margin change"),"0% percentage points");
+  assert.equal(margin("Gross-margin change"),"0 percentage points");
   const lower=run({...base,currentFuel:250}).rows;
-  assert.equal(lower.find(row=>row[0]==="Gross-margin change")[1],"5% percentage points");
+  assert.equal(lower.find(row=>row[0]==="Gross-margin change")[1],"5 percentage points");
 });
 
 test("fuel-cost sensitivity rejects invalid distance, efficiency, quantities and missing provenance",()=>{
