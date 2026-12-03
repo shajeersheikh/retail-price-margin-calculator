@@ -137,7 +137,7 @@ const projects = [{
       ["Current variable cost per unit",money(currentCost)],
       ["Gross margin at baseline fuel price",percent(baselineMargin)],
       ["Gross margin at current fuel price",percent(currentMargin)],
-      ["Gross-margin change",percent(change)+" percentage points"],
+      ["Gross-margin change",change.toLocaleString("en-PK",{maximumFractionDigits:2})+" percentage points"],
       ["Current margin check",currentMargin<0?"Selling below delivered cost — review price":"Selling price covers estimated delivered cost"],
       ["Assumption","Manual fuel-price inputs; round-trip distance; constant vehicle efficiency, delivery count and monthly units. No live price feed."]
     ]};
